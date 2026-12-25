@@ -1,0 +1,42 @@
+# SYNTHETIC SAMPLE - 100% fictional data. No real company, customer or credential.
+# Addresses use RFC1918 / RFC 5737 / RFC 2544 ranges and example.com only.
+# --- set-format ---
+set deviceconfig system hostname demo-pa-fw1
+set deviceconfig system ip-address 10.60.0.10 netmask 255.255.255.0
+set deviceconfig system default-gateway 10.60.0.1
+set deviceconfig system dns-setting servers primary 10.60.0.53
+set mgt-config users demoadmin phash -AQ==DemoSyntheticPhashAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+set network interface ethernet ethernet1/1 layer3 ip 198.18.30.2/29
+set network interface ethernet ethernet1/2 layer3 ip 10.60.10.1/24
+set network ike gateway demo-gw authentication pre-shared-key key -AQ==DemoSyntheticPskBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+set network ike gateway demo-gw peer-address ip 192.0.2.60
+set shared log-settings snmptrap demo-trap version v2c server demo-srv manager 10.60.0.70 community demoCommunity
+set address demo-web ip-netmask 10.60.20.15/32
+# --- XML format ---
+<config version="11.0.0">
+  <devices>
+    <entry name="localhost.localdomain">
+      <deviceconfig>
+        <system>
+          <hostname>demo-pa-fw1</hostname>
+          <ip-address>10.60.0.10</ip-address>
+        </system>
+      </deviceconfig>
+      <mgt-config>
+        <users>
+          <entry name="demoadmin">
+            <phash>-AQ==DemoSyntheticXmlPhashCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC</phash>
+          </entry>
+        </users>
+      </mgt-config>
+      <ldap>
+        <bind-dn>cn=demo,dc=lab,dc=example,dc=com</bind-dn>
+        <bind-password>-AQ==DemoSyntheticBindDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD</bind-password>
+      </ldap>
+      <snmp>
+        <authpwd>-AQ==DemoSyntheticAuthEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE</authpwd>
+        <privpwd>-AQ==DemoSyntheticPrivFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF</privpwd>
+      </snmp>
+    </entry>
+  </devices>
+</config>

@@ -1,0 +1,13 @@
+# SYNTHETIC SAMPLE - 100% fictional data. No real company, customer or credential.
+# Addresses use RFC1918 / RFC 5737 / RFC 2544 ranges and example.com only.
+Dec 18 09:00:01 demo-sw1 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/1, changed state to up
+Dec 18 09:00:05 demo-sw1 %SYS-5-CONFIG_I: Configured from console by netops on vty0 (10.10.30.25)
+Dec 18 09:01:12 demo-sw1 %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: netops] [Source: 10.10.30.25] at 09:01:12 UTC
+Dec 18 09:02:30 demo-sw1 %DHCP-6-ADDRESS_ASSIGN: Interface Vlan30 assigned DHCP address 10.10.30.101, mask 255.255.255.0, hostname demo-pc-17
+Dec 18 09:02:31 demo-sw1 %SW_MATM-4-MACFLAP_NOTIF: Host 0050.7966.6801 in vlan 30 is flapping between port Gi1/0/3 and port Gi1/0/4
+Dec 18 09:03:44 demo-fw1 deny tcp 198.18.40.77:51514 -> 10.10.30.15:443 by policy 12
+Dec 18 09:04:02 demo-fw1 vpn tunnel up peer=192.0.2.70 local=10.10.30.1 psk=DemoSyntheticPsk
+Dec 18 09:05:10 demo-app api request from 10.10.30.40 token=DemoSyntheticTokenValue user=ops@example.com
+Dec 18 09:05:12 demo-app client mac aa:bb:cc:11:22:33 ipv6 2001:db8:10::25 resolved lab-gw.example.net
+Dec 18 09:06:00 demo-sw1 firmware 7.4.3.1 loaded from flash:isr4300.bin
+Dec 18 09:06:30 demo-sw1 Authorization: Bearer DemoSyntheticBearerValue0123

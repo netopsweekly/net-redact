@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>net-redact — Offline Config &amp; Log Redactor | @netopsweekly</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="hero">
+        <p class="brand">net-redact · @netopsweekly</p>
+        <h1 data-i18n="app.title">Redact configs and logs before you share them</h1>
+        <p class="sub" data-i18n="app.subtitle"></p>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btn-download-offline" class="secondary" data-i18n="btn.downloadOffline"></button>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" id="lang-en" data-lang="en">English</button>
+          <button type="button" id="lang-zh" data-lang="zh-TW">繁體中文</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="banner" role="note" data-i18n="banner.privacy"></div>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-sanitize" data-tab="sanitize" data-i18n="tab.sanitize"></button>
+      <button type="button" role="tab" id="tab-restore" data-tab="restore" data-i18n="tab.restore"></button>
+    </nav>
+
+    <main>
+      <!-- ============ Sanitize ============ -->
+      <section id="ws-sanitize" class="ws">
+        <div class="cols">
+          <div class="panel">
+            <h2 data-i18n="sanitize.input"></h2>
+            <div class="row">
+              <label for="sample-select" data-i18n="sanitize.sample"></label>
+              <select id="sample-select">
+                <option value="cisco" data-i18n="sample.cisco"></option>
+                <option value="fortigate" data-i18n="sample.fortigate"></option>
+                <option value="paloalto" data-i18n="sample.paloalto"></option>
+                <option value="iis" data-i18n="sample.iis"></option>
+                <option value="syslog" data-i18n="sample.syslog"></option>
+              </select>
+              <button type="button" id="btn-load-sample" data-i18n="sanitize.loadSample"></button>
+              <button type="button" id="btn-open-file" data-i18n="sanitize.openFile"></button>
+              <input type="file" id="file-input" accept=".conf,.cfg,.log,.txt,.xml,.config" hidden />
+            </div>
+            <p class="hint" data-i18n="sample.note"></p>
+            <textarea id="input" spellcheck="false" data-i18n-ph="sanitize.placeholder"></textarea>
+            <p class="hint" data-i18n="sanitize.dropHint"></p>
+
+            <details open class="opts">
+              <summary data-i18n="opt.title"></summary>
+              <div class="row">
+                <label for="opt-vendor" data-i18n="opt.vendor"></label>
+                <select id="opt-vendor">
+                  <option value="auto" data-i18n="vendor.auto"></option>
+                  <option value="cisco" data-i18n="vendor.cisco"></option>
+                  <option value="fortigate" data-i18n="vendor.fortigate"></option>
+                  <option value="paloalto" data-i18n="vendor.paloalto"></option>
+                  <option value="iis" data-i18n="vendor.iis"></option>
+                  <option value="syslog" data-i18n="vendor.syslog"></option>
+                </select>
+              </div>
+              <fieldset>
+                <legend data-i18n="opt.ipMode"></legend>
+                <label><input type="radio" name="ipmode" value="readable" checked /> <span data-i18n="ipmode.readable"></span></label>
+                <label><input type="radio" name="ipmode" value="fake" /> <span data-i18n="ipmode.fake"></span></label>
+              </fieldset>
+              <label class="chk"><input type="checkbox" id="opt-dns" /> <span data-i18n="opt.keepDns"></span></label>
+              <label class="chk"><input type="checkbox" id="opt-oui" /> <span data-i18n="opt.macOui"></span></label>
+              <label class="chk"><input type="checkbox" id="opt-desc" checked /> <span data-i18n="opt.maskDesc"></span></label>
+              <label for="opt-dict" data-i18n="opt.dict"></label>
+              <textarea id="opt-dict" class="small" spellcheck="false" data-i18n-ph="opt.dictPlaceholder"></textarea>
+            </details>
+
+            <div class="row">
+              <button type="button" id="btn-sanitize" class="primary" data-i18n="btn.sanitize"></button>
+            </div>
+            <p id="status-sanitize" class="status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="panel">
+            <h2 data-i18n="sanitize.output"></h2>
+            <div class="row">
+              <button type="button" id="btn-copy" data-i18n="btn.copy"></button>
+              <button type="button" id="btn-download" data-i18n="btn.download"></button>
+              <button type="button" id="btn-mask-selection" data-i18n="btn.maskSelection"></button>
+              <button type="button" id="btn-export" data-i18n="btn.exportMapping"></button>
+            </div>
+            <pre id="output" class="out" tabindex="0"></pre>
+
+            <h3 data-i18n="stats.title"></h3>
+            <p id="detected" class="hint"></p>
+            <ul id="stats" class="chips"></ul>
+
+            <h3 data-i18n="leaks.title"></h3>
+            <p class="hint" data-i18n="leaks.hint"></p>
+            <ul id="leaks" class="leaks"></ul>
+
+            <h3 data-i18n="map.title"></h3>
+            <p class="hint warn" data-i18n="map.sensitive"></p>
+            <input type="search" id="map-search" data-i18n-ph="map.search" />
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="map.token"></th>
+                    <th data-i18n="map.original"></th>
+                    <th data-i18n="map.category"></th>
+                  </tr>
+                </thead>
+                <tbody id="map-body"></tbody>
+              </table>
+            </div>
+            <p id="map-more" class="hint"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Restore ============ -->
+      <section id="ws-restore" class="ws" hidden>
+        <div class="cols">
+          <div class="panel">
+            <h2 data-i18n="restore.input"></h2>
+            <div class="row">
+              <button type="button" id="btn-import" data-i18n="btn.importMapping"></button>
+              <button type="button" id="btn-clear-import" data-i18n="btn.clearImport"></button>
+              <input type="file" id="mapping-input" accept=".json,application/json" hidden />
+            </div>
+            <p id="restore-source" class="hint"></p>
+            <textarea id="ai-input" spellcheck="false" data-i18n-ph="restore.placeholder"></textarea>
+            <p class="hint" data-i18n="restore.note"></p>
+            <div class="row">
+              <button type="button" id="btn-restore" class="primary" data-i18n="btn.restore"></button>
+            </div>
+            <p id="status-restore" class="status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="panel">
+            <h2 data-i18n="restore.output"></h2>
+            <div class="row">
+              <button type="button" id="btn-copy-restored" data-i18n="btn.copy"></button>
+            </div>
+            <pre id="restored" class="out" tabindex="0"></pre>
+          </div>
+        </div>
+      </section>
+
+      <aside class="cta-box" aria-label="@netopsweekly newsletter">
+        <p class="cta-text" data-i18n="cta.text"></p>
+        <a
+          id="cta-subscribe"
+          class="cta-btn"
+          href="https://netopsweekly.substack.com/subscribe?utm_source=net-redact&utm_medium=tool"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="cta.button"
+        >Subscribe free</a>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-limit" data-i18n="footer.limit"></p>
+      <p class="footer-disclaimer" data-i18n="footer.disclaimer"></p>
+    </footer>
+
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+! SYNTHETIC SAMPLE - 100% fictional data. No real company, customer or credential.
+! Addresses use RFC1918 / RFC 5737 / RFC 2544 ranges and example.com only.
+!
+version 17.9
+hostname demo-edge-rtr1
+!
+enable secret 9 $9$SYNTHETICSAMPLE$notarealhashvalue000000000000000
+username netops privilege 15 secret 9 $9$FAKEUSERSAMPLE$notarealhashvalue1111111111111
+username backup password 7 0822455D0A16
+!
+ip domain-name lab.example.com
+ip name-server 10.20.0.54
+ip name-server 10.20.0.53
+!
+interface GigabitEthernet0/0
+ description Uplink to demo carrier ACME-LAB
+ ip address 198.18.10.2 255.255.255.252
+!
+interface GigabitEthernet0/1
+ description Demo LAN user VLAN
+ ip address 10.10.20.1 255.255.255.0
+ standby 10 ip 10.10.20.254
+ standby 10 authentication md5 key-string 7 02050D480809
+ ip ospf message-digest-key 1 md5 7 104D000A0618
+!
+interface GigabitEthernet0/2
+ description Demo server farm
+ ip address 172.16.5.1 255.255.255.0
+ ip ospf authentication-key 7 0705203F1A03
+!
+router ospf 1
+ network 10.10.20.0 0.0.0.255 area 0
+ network 172.16.5.0 0.0.0.255 area 0
+!
+router bgp 64512
+ neighbor 198.18.10.1 remote-as 64999
+ neighbor 198.18.10.1 password 7 045802150C2E
+!
+ip route 0.0.0.0 0.0.0.0 198.18.10.1
+ip route 192.168.100.0 255.255.255.0 10.10.20.2
+!
+access-list 101 permit ip 10.10.20.0 0.0.0.255 172.16.5.0 0.0.0.255
+access-list 101 permit tcp host 10.10.20.15 host 192.0.2.80 eq 443
+!
+snmp-server community demoCommunityRO RO
+snmp-server host 10.20.0.60 version 2c demoTrapCommunity
+snmp-server user demoadmin demogroup v3 auth sha DemoAuthPass123 priv aes 128 DemoPrivPass456
+!
+tacacs server DEMO-TACACS
+ address ipv4 10.20.0.70
+ key 7 06150E2A4B1B
+!
+crypto isakmp key DemoPskValue address 192.0.2.99
+!
+! Firmware: isr4300-universalk9.17.09.01.SPA.bin  (flash:config.xml)
+! SNMP OID example: 1.3.6.1.4.1.9.9.13.1.3.1.3
+!
+line vty 0 4
+ password 7 060506324F41
+ login
+!
+end

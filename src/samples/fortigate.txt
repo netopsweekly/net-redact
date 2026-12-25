@@ -1,0 +1,64 @@
+# SYNTHETIC SAMPLE - 100% fictional data. No real company, customer or credential.
+# Addresses use RFC1918 / RFC 5737 / RFC 2544 ranges and example.com only.
+#config-version=FGDEMO-7.4.3-FW-build0000-000000:opmode=0:vdom=0
+config system global
+    set hostname "demo-fgt-edge"
+    set admin-sport 8443
+end
+config system interface
+    edit "wan1"
+        set ip 198.18.20.2 255.255.255.248
+        set alias "Demo WAN carrier ACME-LAB"
+    next
+    edit "lan"
+        set ip 10.50.1.1 255.255.255.0
+        set alias "Demo LAN"
+    next
+end
+config system admin
+    edit "demoadmin"
+        set password ENC SH2DemoSyntheticEncValueAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    next
+end
+config vpn ipsec phase1-interface
+    edit "demo-vpn"
+        set interface "wan1"
+        set remote-gw 192.0.2.50
+        set psksecret ENC SH2DemoSyntheticPskPart1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB==
+        set peerid "demo-peer"
+    next
+end
+config system snmp community
+    edit 1
+        set name "demoCommunityRO"
+        config hosts
+            edit 1
+                set ip 10.50.1.60 255.255.255.255
+            next
+        end
+    next
+end
+config system snmp user
+    edit "demosnmp"
+        set auth-pwd ENC SH2DemoSyntheticAuthAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+        set priv-pwd ENC SH2DemoSyntheticPrivAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+    next
+end
+config router static
+    edit 1
+        set gateway 198.18.20.1
+        set device "wan1"
+    next
+end
+config firewall address
+    edit "demo-server"
+        set subnet 10.50.2.10 255.255.255.255
+    next
+end
+config user ldap
+    edit "demo-ldap"
+        set server "ldap.lab.example.com"
+        set password ENC SH2DemoSyntheticLdapAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+    next
+end
