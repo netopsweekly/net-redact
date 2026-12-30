@@ -108,5 +108,6 @@
   "cta.text": "Every week, @netopsweekly summarizes public vendor advisories into patch pitfalls, KB mappings, and copy-paste self-checks.",
   "cta.button": "Subscribe free",
   "footer.limit": "Automated redaction can miss values; always review the output before sharing.",
-  "footer.disclaimer": "Disclaimer: This post summarizes publicly available vendor advisories and general sysadmin practices and does not represent the views of any employer or organization. All commands and remediation steps are provided for informational purposes only—always back up and validate in a non-production environment before applying changes. The author assumes no liability for any outage, misconfiguration, or loss resulting from use of this information; always refer to the latest official vendor advisories."
+  "footer.disclaimer": "Disclaimer: This post summarizes publicly available vendor advisories and general sysadmin practices and does not represent the views of any employer or organization. All commands and remediation steps are provided for informational purposes only—always back up and validate in a non-production environment before applying changes. The author assumes no liability for any outage, misconfiguration, or loss resulting from use of this information; always refer to the latest official vendor advisories.",
+  "cta.button.zh": "Follow the Vocus Chinese salon"
 }

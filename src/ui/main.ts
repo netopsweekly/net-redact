@@ -315,11 +315,19 @@ function showTab(name: 'sanitize' | 'restore'): void {
   if (name === 'restore') renderSource();
 }
 
+/** 訂閱導流依介面語言切換：繁中 → 方格子中文沙龍；英文 → Substack。 */
+function updateSubscribeCta(lang: Lang): void {
+  const isZh = lang === 'zh-TW';
+  $('cta-subscribe').hidden = isZh;
+  $('cta-subscribe-zh').hidden = !isZh;
+}
+
 function switchLang(lang: Lang): void {
   setLang(lang);
   applyStatic();
   $('lang-en').setAttribute('aria-pressed', String(lang === 'en'));
   $('lang-zh').setAttribute('aria-pressed', String(lang === 'zh-TW'));
+  updateSubscribeCta(lang);
   setStatus(statusSan, null);
   setStatus(statusRes, null);
   renderResult();

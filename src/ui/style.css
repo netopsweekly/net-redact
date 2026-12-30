@@ -135,3 +135,4 @@ td:first-child { white-space: nowrap; }
 }
 .site-footer p { margin: 4px 0; }
 .footer-limit { font-weight: 600; color: var(--text); }
+.cta-btn[hidden] { display: none !important; }
